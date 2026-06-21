@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Security: WAF Setup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background"></div>
+    <header class="header">
+        <h1>Cloud Security <span class="highlight">WAF Simulation</span></h1>
+        <p>A Web Application Firewall protects web applications by filtering and monitoring HTTP traffic.</p>
+    </header>
+
+    <main class="dashboard">
+        <!-- Control Panel to send traffic -->
+        <section class="panel control-panel">
+            <h2>Generate Traffic</h2>
+            <div class="button-group">
+                <button class="btn btn-legit" onclick="sendTraffic('legit')">Send Legitimate Request</button>
+                <button class="btn btn-sqli" onclick="sendTraffic('sqli')">Simulate SQL Injection</button>
+                <button class="btn btn-xss" onclick="sendTraffic('xss')">Simulate XSS Attack</button>
+                <button class="btn btn-ddos" onclick="sendTraffic('ddos')">Simulate DDoS Spike</button>
+            </div>
+        </section>
+
+        <!-- Visualization of the flow -->
+        <section class="panel visual-flow">
+            <div class="node source">
+                <div class="icon">🌍</div>
+                <span>Internet / Users</span>
+            </div>
+            
+            <div class="path-container">
+                <div class="path-line"></div>
+                <div id="traffic-dots" class="traffic-dots"></div>
+            </div>
+
+            <div class="node waf" id="waf-node">
+                <div class="icon">🛡️</div>
+                <span>WAF</span>
+            </div>
+
+            <div class="path-container">
+                <div class="path-line"></div>
+                <div id="safe-traffic-dots" class="traffic-dots"></div>
+            </div>
+
+            <div class="node cloud" id="cloud-node">
+                <div class="icon">☁️</div>
+                <span>Cloud Server</span>
+            </div>
+        </section>
+
+        <!-- Logs output -->
+        <section class="panel logs-panel">
+            <h2>WAF Security Logs</h2>
+            <div class="terminal" id="terminal-logs">
+                <p class="log-info">[System] WAF Initialized and actively monitoring traffic...</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
